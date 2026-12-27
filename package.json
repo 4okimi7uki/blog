@@ -3,9 +3,9 @@
   "type": "module",
   "packageManager": "pnpm@10.28.2",
   "scripts": {
-    "build:css": "tailwindcss -i ./src/style/global.css -o ./public/style.css",
+    "build:css": "tailwindcss -i ./src/style/global.css -o ./public/style.css && node scripts/css-version.mjs",
     "copy:terminal": "cp node_modules/terminal-demo/dist/index.js public/js/terminal-demo.js && cp node_modules/terminal-demo/dist/style.css public/css/terminal-demo.css",
-    "dev:css": "tailwindcss -i ./src/style/global.css -o ./public/style.css --watch",
+    "dev:css": "concurrently --raw \"tailwindcss -i ./src/style/global.css -o ./public/style.css --watch\" \"node scripts/css-version.mjs --watch\"",
     "dev": "cf dev -- --live-reload",
     "dev:all": "concurrently --names \"cf,tailwind\" \"pnpm dev\" \"pnpm dev:css\"",
     "deploy": "cf deploy",
@@ -19,7 +19,6 @@
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.3",
-    "dayjs": "^1.11.21",
     "hono": "^4.13.5",
     "microcms-js-sdk": "^3.4.0",
     "tailwind-merge": "^3.6.0",
