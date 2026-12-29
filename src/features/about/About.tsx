@@ -134,7 +134,7 @@ export const About = () => {
             <span class="size-2.5 rounded-full bg-red-400/70" />
             <span class="size-2.5 rounded-full bg-yellow-400/70" />
             <span class="size-2.5 rounded-full bg-green-400/70" />
-            <span class="ml-2 font-mono text-xs text-neutral-500">
+            <span class="ml-2 font-mono text-xs text-term-gray">
               <span class="text-white">{">_"} zsh </span>~
             </span>
           </div>

@@ -1,0 +1,2 @@
+# Source font files; only the .woff2 builds are referenced by style.css
+*.ttf
