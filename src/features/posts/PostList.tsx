@@ -22,7 +22,7 @@ export const PostList = ({ posts }: Props) => {
                   >
                     <div>{post.title}</div>
                     <div class="text-[12px] ml-1 w-28 text-right text-gray-300">
-                      {formatJstDate(post.publishedAt, "/")}
+                      {formatJstDate(post.publishedAt, "/").replaceAll("/", ".")}
                     </div>
                   </a>
                 </li>

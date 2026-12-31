@@ -49,7 +49,7 @@ export const Layout = ({
           <meta name="viewport" content="width=device-width, initial-scale=1.0" />
           <title>{pageTitle}</title>
           <meta name="description" content={pageDescription} />
-          <meta name="theme-color" content="#0D1117" />
+          <meta name="theme-color" content="#262628" />
           {pageUrl && <link rel="canonical" href={pageUrl} />}
           <link rel="preconnect" href="https://fonts.googleapis.com" />
           <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
@@ -77,22 +77,93 @@ export const Layout = ({
           <link rel="icon" href="/favicon.svg" />
 
           <link rel="stylesheet" href={`/style.css?v=${CSS_VERSION}`} />
+          {currentPath === "/" && <link rel="stylesheet" href="/css/home.css" />}
         </head>
-        <body className="bg-[#0D1117] text-[#9198a1] overflow-x-hidden">
-          <div className="max-w-5xl mb-40 flex flex-col md:flex-row mx-4 mt-8 md:mt-20 lg:mt-32 lg:mx-auto">
-            <aside className="md:w-50 md:shrink-0 -mx-4 md:mx-0 md:px-0">
-              <div className="lg:sticky lg:top-20">
+        <body className="bg-[#262628] text-[#b1b8c0] overflow-x-hidden">
+          <svg class="defs" aria-hidden="true">
+            <defs>
+              <filter
+                id="fluid"
+                x="-10%"
+                y="-10%"
+                width="120%"
+                height="120%"
+                color-interpolation-filters="sRGB"
+              >
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency=".003 .0045"
+                  numOctaves="2"
+                  seed="19"
+                  result="field"
+                />
+                <feOffset in="field" dx="0" dy="0" result="current">
+                  <animate
+                    attributeName="dx"
+                    values="-34;34;-34"
+                    dur="15s"
+                    repeatCount="indefinite"
+                    calcMode="spline"
+                    keyTimes="0;.5;1"
+                    keySplines=".45 0 .55 1;.45 0 .55 1"
+                  />
+                  <animate
+                    attributeName="dy"
+                    values="15;-15;15"
+                    dur="11s"
+                    repeatCount="indefinite"
+                  />
+                </feOffset>
+                <feDisplacementMap
+                  in="SourceGraphic"
+                  in2="current"
+                  scale="35"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                >
+                  <animate
+                    attributeName="scale"
+                    values="15;47;15"
+                    dur="9s"
+                    repeatCount="indefinite"
+                    calcMode="spline"
+                    keyTimes="0;.5;1"
+                    keySplines=".45 0 .55 1;.45 0 .55 1"
+                  />
+                </feDisplacementMap>
+              </filter>
+            </defs>
+          </svg>
+          <div class="inks" aria-hidden="true">
+            <img class="sheet vortex" src="/image/sumi-0.webp" alt="" />
+            <img class="sheet stream" src="/image/sumi-1.webp" alt="" />
+            <img class="sheet rings" src="/image/sumi-2.webp" alt="" />
+          </div>
+          {currentPath === "/" ? (
+            <div class="home">
+              <header>
                 <Logo />
                 <Navigation currentPath={currentPath} />
-              </div>
-            </aside>
-            <div class="flex-auto min-w-0 mt-6 md:mt-0 flex flex-col">
-              <main class="flex flex-col relative">
-                <div class="w-full md:w-10/12">{children}</div>
-              </main>
+              </header>
+              <main>{children}</main>
               <Footer />
             </div>
-          </div>
+          ) : (
+            <div className="max-w-5xl mb-40 flex flex-col md:flex-row mx-4 mt-8 md:mt-20 lg:mt-32 lg:mx-auto">
+              <aside className="md:w-50 md:shrink-0 -mx-4 md:mx-0 md:px-0">
+                <div className="lg:sticky lg:top-20">
+                  <Logo />
+                  <Navigation currentPath={currentPath} />
+                </div>
+              </aside>
+              <div class="flex-auto min-w-0 mt-6 md:mt-0 flex flex-col">
+                <main class="flex flex-col relative">
+                  <div class="w-full md:w-10/12">{children}</div>
+                </main>
+                <Footer />
+              </div>
+            </div>
+          )}
         </body>
       </html>
     </>
