@@ -38,7 +38,7 @@ export const Home = ({ posts }: { posts: PostSummary[] }) => (
     <section class="hero">
       <div class="bio">
         <small>~ $ whoami</small>
-        <h1 class="text-">Mizuki Aoki.</h1>
+        <h1>Mizuki Aoki.</h1>
         <p>
           ソフトウェアエンジニアやってます。
           <br />

@@ -160,7 +160,7 @@ main:has(#motion:not(:checked)) > .inks .sheet {
   letter-spacing: -0.065em;
 }
 .hero p {
-  font-size: clamp(14px, 1.6vw, 18px);
+  font-size: clamp(12px, 1.6vw, 14px);
   text-wrap: balance;
   line-height: 1.85;
   margin: 0;
@@ -322,7 +322,7 @@ main:has(#motion:not(:checked)) > .hero .cube {
     grid-row: 1;
   }
   .bio p {
-    font-size: clamp(13px, 3.4vw, 16px);
+    font-size: clamp(13px, 3.4vw, 14px);
     grid-column: 1/-1;
     grid-row: 2;
     margin: 0 clamp(14px, 4vw, 22px);
@@ -335,7 +335,7 @@ main:has(#motion:not(:checked)) > .hero .cube {
 }
 .blog h2 {
   font:
-    620 clamp(36px, 5vw, 58px)/1.04 system-ui,
+    620 clamp(36px, 5vw, 48px)/1.04 system-ui,
     sans-serif;
   letter-spacing: -0.055em;
   margin: 0 0 clamp(18px, 2.5vw, 30px);
@@ -367,7 +367,7 @@ main:has(#motion:not(:checked)) > .hero .cube {
 }
 .post strong {
   font:
-    580 clamp(22px, 3vw, 31px)/1.2 system-ui,
+    580 clamp(18px, 3vw, 24px)/1.2 system-ui,
     sans-serif;
   letter-spacing: -0.025em;
 }
