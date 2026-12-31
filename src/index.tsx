@@ -7,6 +7,7 @@ import { ServerError } from "./features/error/ServerError";
 import { getMicroCMSClient } from "./lib/microcms";
 import { appSecureHeaders } from "./lib/secure-headers";
 import { about } from "./routes/about";
+import { home } from "./routes/home";
 import { misc } from "./routes/misc";
 import { posts } from "./routes/posts";
 import { robots } from "./routes/robots";
@@ -37,7 +38,8 @@ app.use("*", async (c, next) => {
   }
 });
 
-app.route("/", about);
+app.route("/", home);
+app.route("/about", about);
 app.route("/posts", posts);
 app.route("/misc", misc);
 app.route("/robots.txt", robots);

@@ -5,7 +5,7 @@ type Props = {
 };
 
 const navItems = [
-  { href: "/", label: "About" },
+  { href: "/", label: "Home" },
   { href: "/posts", label: "Posts" },
   { href: "/misc", label: "Misc" },
 ];
