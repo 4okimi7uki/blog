@@ -1,8 +1,10 @@
-import dayjs from "dayjs";
-import { MicroCMSContentId, MicroCMSDate } from "microcms-js-sdk";
+import { MicroCMSContentId, MicroCMSDate, MicroCMSImage } from "microcms-js-sdk";
 
 import { ChevronLeft, ChevronRight } from "../../assets/Icon";
 import { Layout } from "../../components/Layout";
+import { demoteH1 } from "../../lib/content";
+import { formatJstDate } from "../../lib/date";
+import { imageSrcSet, imageUrl } from "../../lib/image";
 import { Post } from "../../lib/microcms";
 
 type link = {
@@ -16,33 +18,54 @@ type Props = {
   nextPost: link | null;
 };
 
-export const PostDetail = ({ post, prevPost, nextPost }: Props) => {
-  const publicAt = dayjs(post.publishedAt).format("YYYY-MM-DD");
+// The eyecatch box is h-75 (300px) with p-2, and the content column is at most ~690px wide
+const EYECATCH_HEIGHT = 284;
+const CONTENT_MAX_WIDTH = 690;
+const EYECATCH_WIDTHS = [480, 720, 960, 1440];
+const EYECATCH_PARAMS = { fm: "webp", q: 70 };
+
+const Eyecatch = ({ image, alt }: { image: MicroCMSImage; alt: string }) => {
+  // object-contain: a portrait image is limited by the box height, not the column width
+  const maxWidth =
+    image.width && image.height
+      ? Math.min(CONTENT_MAX_WIDTH, Math.round((EYECATCH_HEIGHT * image.width) / image.height))
+      : CONTENT_MAX_WIDTH;
   return (
-    <Layout title={post?.title} currentPath="/posts">
+    <div class="w-full h-75 bg-black overflow-hidden relative mb-8">
+      <img
+        src={imageUrl(image.url, { ...EYECATCH_PARAMS, w: 960 })}
+        srcset={imageSrcSet(image.url, EYECATCH_WIDTHS, EYECATCH_PARAMS)}
+        sizes={`(min-width: ${maxWidth + 32}px) ${maxWidth}px, 100vw`}
+        width={image.width}
+        height={image.height}
+        alt={alt}
+        fetchpriority="high"
+        class="block h-full w-full object-contain absolute inset-0 z-1 p-2"
+      />
+      {/* Blurred backdrop: a tiny image is enough once it is blurred */}
+      <img
+        src={imageUrl(image.url, { fm: "webp", q: 30, w: 32 })}
+        alt=""
+        aria-hidden="true"
+        class="block h-full w-full object-cover blur-[9px] opacity-40"
+      />
+    </div>
+  );
+};
+
+export const PostDetail = ({ post, prevPost, nextPost }: Props) => {
+  return (
+    <Layout title={post?.title} currentPath="/posts" canonicalPath={`/posts/${post.id}`}>
       <div class="text-center flex flex-col gap-6 mb-4">
         <h1 class="text-3xl font-medium text-white">{post.title}</h1>
-        <time datetime={publicAt} class="text-[15px]">
-          {publicAt}
+        <time datetime={post.publishedAt} class="text-[15px]">
+          {formatJstDate(post.publishedAt)}
         </time>
       </div>
-      {post.eyecatch?.url && (
-        <div class="w-full h-75 bg-black overflow-hidden relative mb-8">
-          <img
-            src={post.eyecatch?.url}
-            alt="eyecatch"
-            class="block h-full w-full object-contain absolute inset-0 z-1 p-2"
-          />
-          <img
-            src={post.eyecatch?.url}
-            alt="eyecatch"
-            class="block h-full w-full object-cover blur-[9px] opacity-40"
-          />
-        </div>
-      )}
+      {post.eyecatch?.url && <Eyecatch image={post.eyecatch} alt={post.title} />}
       <div class="border-line-default border-t pt-6">
         <div
-          dangerouslySetInnerHTML={{ __html: post?.content }}
+          dangerouslySetInnerHTML={{ __html: demoteH1(post?.content) }}
           class="flex flex-col gap-1 prose"
         />
       </div>

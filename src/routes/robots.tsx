@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 
+import { SITE_URL } from "../config/site";
 import { AppContext } from "../types";
 
 const robots = new Hono<AppContext>();
@@ -9,7 +10,7 @@ robots.get("/", (c) =>
     `User-agent: *
 Allow: /
 
-Sitemap: https://4okimi7uki.com/sitemap.xml
+Sitemap: ${SITE_URL}/sitemap.xml
 `,
     200,
     {

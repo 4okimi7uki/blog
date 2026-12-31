@@ -3,7 +3,6 @@ import { Child } from "hono/jsx";
 import ANSI_LOGO from "../../assets/ascii-art.txt";
 import BANNER_SP from "../../assets/banner-sp.txt";
 import BANNER from "../../assets/banner.txt";
-import { DonutsIcon } from "../../assets/Icon";
 import MY_HISTORY from "../../assets/my-history.txt";
 import { Layout } from "../../components/Layout";
 import { parseAnsi } from "../../lib/ansi";
@@ -93,48 +92,15 @@ const palette = {
 
 export const About = () => {
   return (
-    <Layout title="About" currentPath="/">
+    <Layout title="About" currentPath="/about">
       <section class="flex flex-col gap-6">
-        <header class="flex items-center gap-5">
-          <div
-            aria-hidden="true"
-            class="grid size-14 shrink-0 place-items-center rounded-md border border-white/15 sm:size-16"
-          >
-            <DonutsIcon width={34} height={34} color="#FF80B4" />
-          </div>
-          <div class="min-w-0">
-            <p aria-hidden="true" class="mb-1 font-term text-xs text-term-gray">
-              ~ $ whoami
-            </p>
-            <h1 class="text-2xl font-medium tracking-tight text-term-white">Mizuki Aoki</h1>
-            <p class="mt-0.5 font-term text-xs text-term-gray">
-              Software Engineer — Compiled with sugar, built with protein.
-              <span class="term-cursor-unfocused"></span>
-            </p>
-          </div>
-        </header>
-
-        <article class="mb-6 text-term-white leading-[1.6] flex flex-col gap-3">
-          <p>
-            大学では数理科学科で、関数解析を中心に学んでいました。
-            <br />
-            今はソフトウェアエンジニアとして、主にフロントエンドの開発をしています。
-          </p>
-          <p>
-            何かを作るときは、まず「なぜそうなっているのか」が気になります。設計や実装に筋が通っていて、
-            <span class="italic">well-defined</span> なものに出会うと、ちょっと嬉しくなります。
-          </p>
-
-          <p>最近はバルクアップにも力を入れています💪</p>
-        </article>
-
         {/** Terminal UI ------ */}
         <article class="terminal rounded-lg border border-white/10 bg-black/30">
           <div class="flex items-center gap-1.5 border-b border-white/10 px-3 py-2">
             <span class="size-2.5 rounded-full bg-red-400/70" />
             <span class="size-2.5 rounded-full bg-yellow-400/70" />
             <span class="size-2.5 rounded-full bg-green-400/70" />
-            <span class="ml-2 font-mono text-xs text-neutral-500">
+            <span class="ml-2 font-mono text-xs text-term-gray">
               <span class="text-white">{">_"} zsh </span>~
             </span>
           </div>

@@ -5,7 +5,7 @@ type Props = {
 };
 
 const navItems = [
-  { href: "/", label: "About" },
+  { href: "/", label: "Home" },
   { href: "/posts", label: "Posts" },
   { href: "/misc", label: "Misc" },
 ];
@@ -32,6 +32,7 @@ export const Navigation = ({ currentPath }: Props) => {
               ></div>
               <a
                 href={href}
+                aria-current={isActive ? "page" : undefined}
                 class={twMerge(
                   `transition-opacity ${isActive ? "text-primary-500" : "hover:opacity-60 dark:text-gray-400"}`,
                 )}

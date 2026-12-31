@@ -2,7 +2,7 @@
 
 @theme {
   --color-primary-500: #f4c200;
-  --color-line-default: #3d444d;
+  --color-line-default: #555c66;
   --color-term-fg: #c9d1d9;
   --color-term-white: #f0f6fc;
   --color-term-gray: #8b949e;
@@ -69,11 +69,13 @@
     @apply bg-[#ec5114];
     animation: term-blink 1s step-end infinite;
   }
+  @media (prefers-reduced-motion: reduce) {
+    .term-cursor {
+      animation: none;
+    }
+  }
   .term-cursor-unfocused {
     @apply border border-[#ec5114];
-  }
-  .prose h1 {
-    @apply text-2xl font-bold text-white mt-8 mb-4;
   }
   .prose h2 {
     @apply text-xl font-bold text-white mt-6 mb-3;
@@ -105,4 +107,87 @@
   50% {
     opacity: 0;
   }
+}
+
+/* Suminagashi backdrop shared by every page (markup and #fluid filter live in Layout).
+   Fixed to the viewport so the ink never seams between sections. */
+.inks,
+.sheet {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.inks {
+  position: fixed;
+  overflow: hidden;
+  background: #262628;
+  filter: url(#fluid);
+}
+.sheet {
+  inset: -7%;
+  width: 114%;
+  max-width: none;
+  height: 114%;
+  object-fit: cover;
+  object-position: 68% 55%;
+  z-index: auto;
+  opacity: 0;
+}
+.inks .vortex {
+  opacity: 1;
+}
+.inks .stream {
+  animation: stream 30s linear infinite;
+}
+.inks .rings {
+  animation: rings 30s linear infinite;
+}
+@keyframes stream {
+  0%,
+  20% {
+    opacity: 0;
+  }
+  33%,
+  58% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes rings {
+  0%,
+  54% {
+    opacity: 0;
+  }
+  69%,
+  87% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* The motion toggle only exists on the top page */
+body:has(#motion:not(:checked)) .inks {
+  filter: none;
+}
+body:has(#motion:not(:checked)) .inks .sheet {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .inks {
+    filter: none;
+  }
+  .inks .sheet {
+    animation: none;
+  }
+}
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }

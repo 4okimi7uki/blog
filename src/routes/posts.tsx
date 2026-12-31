@@ -4,6 +4,7 @@ import { renderToString } from "hono/jsx/dom/server";
 import { PostDetail } from "../features/posts/PostDetail";
 import { PostList } from "../features/posts/PostList";
 import { withKVCache } from "../lib/kv-cache";
+import { POST_ID_PATTERN } from "../lib/microcms";
 import { AppContext } from "../types";
 
 const revalidate = 60;
@@ -19,16 +20,13 @@ posts.get("/", async (c) => {
   });
 
   c.set("cacheHit", hit);
-  return c.html(html);
+  return c.html(html ?? "");
 });
 
-posts.get("/:slug", async (c) => {
+// Slugs that do not match the pattern fall through to the 404 handler
+posts.get(`/:slug{${POST_ID_PATTERN}}`, async (c) => {
   const slug = c.req.param("slug");
   const client = c.get("client");
-
-  const post = await client.getPost(slug);
-  const { prevPost, nextPost } = await client.getPrevNextPost(post.publishedAt);
-  // const html = renderToString(<PostDetail post={post} prevPost={prevPost} nextPost={nextPost} />);
 
   const { html, hit } = await withKVCache(
     c.env.BLOG_CACHE,
@@ -36,9 +34,13 @@ posts.get("/:slug", async (c) => {
     revalidate,
     async () => {
       const post = await client.getPost(slug);
+      if (!post) return null;
+      const { prevPost, nextPost } = await client.getPrevNextPost(post.publishedAt);
       return renderToString(<PostDetail post={post} prevPost={prevPost} nextPost={nextPost} />);
     },
   );
+
+  if (html === null) return c.notFound();
   c.set("cacheHit", hit);
   return c.html(html);
 });
