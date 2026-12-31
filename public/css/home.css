@@ -146,7 +146,7 @@ main:has(#motion:checked) > .inks {
 main:has(#motion:not(:checked)) > .inks .sheet {
   animation-play-state: paused;
 }
-.hero small {
+.comand {
   font:
     13px var(--font-mono, ui-monospace),
     monospace;

@@ -37,8 +37,8 @@ export const Home = ({ posts }: { posts: PostSummary[] }) => (
   <Layout title="Mizuki Aoki" currentPath="/">
     <section class="hero">
       <div class="bio">
-        <small>~ $ whoami</small>
-        <h1>Mizuki Aoki.</h1>
+        <small class="comand">~ $ whoami</small>
+        <h1>Mizuki Aoki</h1>
         <p>
           ソフトウェアエンジニアやってます。
           <br />
@@ -67,6 +67,7 @@ export const Home = ({ posts }: { posts: PostSummary[] }) => (
       </div>
     </section>
     <section class="blog" aria-labelledby="blog-title">
+      <small class="comand mb-4 block">~ $ ls -t posts</small>
       <h2 id="blog-title">Posts</h2>
       {posts.length ? (
         <ul>
