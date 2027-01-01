@@ -3,7 +3,7 @@ import { GitHubIcon, MailIcon, XIcon } from "../assets/Icon";
 export const Footer = () => {
   return (
     <footer class="md:w-9/12 text-sm font-light flex justify-between items-center mt-20 font-[system-ui]">
-      <div>©︎ 2026 Mizuki Aoki.</div>
+      <div>©︎ 2027 Mizuki Aoki.</div>
       <ul className="flex space-x-2">
         <li>
           <a
