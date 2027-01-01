@@ -137,45 +137,36 @@
 .inks .vortex {
   opacity: 1;
 }
-.inks .stream {
-  animation: stream 30s linear infinite;
+/* Start loading two seconds before each four-second fade. The first
+   sheet stays underneath so the last fade returns to it at 60s. */
+.inks .pattern {
+  background: 68% 55% / cover no-repeat;
+  animation: ink-cycle 60s linear infinite;
 }
-.inks .rings {
-  animation: rings 30s linear infinite;
+.inks .pattern:nth-child(4) {
+  background-position-x: 10%;
 }
-@keyframes stream {
+.inks .pattern:last-child {
+  --covered-opacity: 0;
+}
+@keyframes ink-cycle {
   0%,
+  100% {
+    background-image: var(--image);
+  }
+  3.333% {
+    opacity: 0;
+  }
+  10%,
   20% {
-    opacity: 0;
-  }
-  33%,
-  58% {
     opacity: 1;
   }
-  72%,
-  100% {
+  26.6666% {
+    opacity: var(--covered-opacity, 1);
+  }
+  30% {
     opacity: 0;
   }
-}
-@keyframes rings {
-  0%,
-  54% {
-    opacity: 0;
-  }
-  69%,
-  87% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-/* The motion toggle only exists on the top page */
-body:has(#motion:not(:checked)) .inks {
-  filter: none;
-}
-body:has(#motion:not(:checked)) .inks .sheet {
-  animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {
   .inks {

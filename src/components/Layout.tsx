@@ -136,8 +136,12 @@ export const Layout = ({
           </svg>
           <div class="inks" aria-hidden="true">
             <img class="sheet vortex" src="/image/sumi-0.webp" alt="" />
-            <img class="sheet stream" src="/image/sumi-1.webp" alt="" />
-            <img class="sheet rings" src="/image/sumi-2.webp" alt="" />
+            {[1, 2, 3, 4, 5].map((index) => (
+              <div
+                class="sheet pattern"
+                style={`--image:url(/image/sumi-${index}.webp);animation-delay:${index * 10 - 6}s`}
+              />
+            ))}
           </div>
           {currentPath === "/" ? (
             <div class="home">
