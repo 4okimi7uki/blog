@@ -134,12 +134,13 @@ export const Layout = ({
               </filter>
             </defs>
           </svg>
+          <script src="/js/ink-clock.js"></script>
           <div class="inks" aria-hidden="true">
-            <img class="sheet vortex" src="/image/sumi-0.webp" alt="" />
+            <img class="sheet vortex" src="/image/ink-0.webp" alt="" />
             {[1, 2, 3, 4, 5].map((index) => (
               <div
                 class="sheet pattern"
-                style={`--image:url(/image/sumi-${index}.webp);animation-delay:${index * 10 - 6}s`}
+                style={`--image:url(/image/ink-${index}.webp);--start:${index * 10 - 6}s`}
               />
             ))}
           </div>
